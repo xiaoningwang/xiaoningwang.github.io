@@ -93,6 +93,12 @@ location: "Beijing, China"
 
 [常见多智能体架构]({{ '/files/business-skills/2026-autumn/lecture-07.html' | relative_url }}#architectures) · [SuperAgent]({{ '/files/business-skills/2026-autumn/lecture-07.html' | relative_url }}#superagent) · [WorkBuddy操作与案例]({{ '/files/business-skills/2026-autumn/lecture-07.html' | relative_url }}#workbuddy)
 
+### 第八讲：项目打磨、期末展示与课程总结
+
+[阅读第八讲文稿：项目打磨、期末展示与课程总结]({{ '/files/business-skills/2026-autumn/lecture-08.html' | relative_url }})
+
+以校园文创店售后助手为例，演示正常受理与人工接管，用同一组工单比较两版原型，算出试点何时值得做。附课堂演练、答辩追问和个人期末作品提交要求。
+
 ### 第一讲作业点评
 
 [查看第一讲作业点评（密码访问）]({{ '/files/business-skills/2026-autumn/lecture-01-feedback.html' | relative_url }})
@@ -116,8 +122,7 @@ location: "Beijing, China"
 - **第五讲 · 测试费用预检。** 用300元预算和三笔费用逐项测试补凭证、重复导入、金额不符、超预算和工具超时，留下五行实测记录。期中汇报用自己的项目展示一例正常运行、一例异常处理，以及与原办法的比较。[课堂数据与五个用例]({{ '/files/business-skills/2026-autumn/lecture-05.html' | relative_url }}#practice) · [个人期中项目要求]({{ '/files/business-skills/2026-autumn/lecture-05.html' | relative_url }}#assignment)
 - **第六讲 · 审财报，算调仓。** 从公告复算四个同比，改写一段混淆单季与累计利润的摘要。再用一张表比较持有与再平衡在两种涨跌情形下的结果。强化学习配套页沿用这张表。课后自选公司，提交一份2—3页研究简报及附件。[财报纠错题]({{ '/files/business-skills/2026-autumn/lecture-06.html' | relative_url }}#exercise-report) · [再平衡计算题]({{ '/files/business-skills/2026-autumn/lecture-06.html' | relative_url }}#exercise-portfolio) · [个人研究简报要求]({{ '/files/business-skills/2026-autumn/lecture-06.html' | relative_url }}#assignment)
 - **第七讲 · 检验一次项目改进。** 用讲义的12类任务检查原型，留下一条失败记录。对同一输入运行原方案和修订方案，写清错误出现的位置、本人所做的修改和复测结果。[第七讲练习]({{ '/files/business-skills/2026-autumn/lecture-07.html' | relative_url }}#practice) · [个人项目改进要求]({{ '/files/business-skills/2026-autumn/lecture-07.html' | relative_url }}#assignment)
-
-第八周进入期末作品展示，交付内容见下方“项目式学习”。
+- **第八讲 · 完成个人作品评审。** 演示一个正常案例和一个异常案例，用测试记录回答追问，改变一项成本假设后给出试点判断。原型、报告、演示材料及AI使用说明合并为一次期末提交。[课堂演练]({{ '/files/business-skills/2026-autumn/lecture-08.html' | relative_url }}#practice) · [期末交付要求]({{ '/files/business-skills/2026-autumn/lecture-08.html' | relative_url }}#assignment)
 
 ## 八周教学安排
 

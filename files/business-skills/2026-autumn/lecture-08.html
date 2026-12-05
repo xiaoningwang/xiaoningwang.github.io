@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第八讲：项目打磨、期末展示与课程总结 - 商业技能</title>
+<meta name="description" content="用校园文创店售后助手完成原型复测、试点价值测算、现场答辩和个人期末交付。">
+<link rel="canonical" href="https://xiaoningwang.github.io/files/business-skills/2026-autumn/lecture-08.html"><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#203347;max-width:860px;margin:52px auto;padding:0 30px;font-size:18px;line-height:1.95}h1{font-size:36px;line-height:1.45}h2{font-size:25px;line-height:1.6;margin-top:42px;color:#176b70}p{margin:16px 0;text-align:justify}.subtitle{font-size:17px;color:#667480}.reading{font-size:15px}a{color:#176b70;overflow-wrap:anywhere}@media print{body{max-width:none;margin:0;font-size:12pt;line-height:1.75}h1{font-size:24pt}h2{font-size:16pt;break-after:avoid}p{orphans:3;widows:3}a{color:inherit}}h3{font-size:21px;line-height:1.6;margin-top:28px}nav{font-size:15px;margin-bottom:24px}.contents{padding:18px 24px;background:#f4f8f8;border-left:3px solid #176b70}.contents ol{margin:6px 0}pre{background:#f4f7f9;padding:18px;border:1px solid #e1e7eb;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.8}code{font-family:ui-monospace,Menlo,monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}caption{text-align:left;font-weight:600;margin-bottom:8px}th,td{padding:10px 12px;border:1px solid #dce5e9;text-align:left;vertical-align:top}th{background:#f1f6f5}.formula{margin:24px 0;padding:18px 8px;overflow-x:auto;text-align:center}math{font-family:"STIX Two Math","Cambria Math",math;font-size:1.08em}math[display="inline"]{display:inline math}.formula math{min-width:max-content;margin:auto}math mtext{font-family:"PingFang SC","Microsoft YaHei",sans-serif}footer{border-top:1px solid #dce5e9;margin-top:40px}@media(max-width:600px){body{margin:28px auto;padding:0 18px;font-size:17px}h1{font-size:29px}h2{font-size:23px}pre{font-size:14px;padding:12px}.contents{padding:14px 16px}}@media print{nav{display:none}pre{font-size:10pt}table{font-size:10pt}h3{break-after:avoid}tr{break-inside:avoid}}
+*{box-sizing:border-box}body{max-width:960px}.subtitle{text-align:left}
+main,section,.column{min-width:0}section{scroll-margin-top:24px}h2,h3{scroll-margin-top:24px}
+li{margin:.35em 0}pre,code{font-variant-ligatures:none}pre{max-width:100%;overflow-x:auto}
+img{display:block;max-width:100%;height:auto;margin:18px auto}
+.columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;margin:22px 0 32px}
+.columns .column p{margin:12px 0}.column img{max-height:640px;object-fit:contain}
+.column ul{padding-left:1.4em}figure{margin:24px 0}figcaption{font-size:15px;color:#667480}
+.display.math{display:block;max-width:100%;overflow-x:auto;text-align:center;padding:12px 0}
+math{max-width:100%}math[display="block"]{margin:auto;min-width:max-content}
+th,td{overflow-wrap:anywhere}.table-wrap{margin:18px 0 26px}table{min-width:520px}
+.contents ol{padding-left:1.5em}
+.updated{display:inline-block;white-space:nowrap}footer{font-size:15px;padding-top:16px}
+@media(max-width:700px){.columns{grid-template-columns:minmax(0,1fr);gap:8px}.column img{max-height:none}h1{font-size:29px}.contents{padding:14px 18px}}
+@media print{.columns{display:block}img{max-height:210mm;object-fit:contain}pre{white-space:pre-wrap}section{break-before:auto}}
+
+.citation{font-size:.78em;line-height:0;vertical-align:super;white-space:nowrap}
+.citation a{text-decoration:none;padding:0 2px}
+.references{list-style:none;padding-left:0;font-size:16px;line-height:1.8}
+.references li{margin:14px 0;padding-left:2.3em;text-indent:-2.3em;overflow-wrap:anywhere;scroll-margin-top:24px}
+.ref-number{font-variant-numeric:tabular-nums}
+.numeric-table{min-width:670px;font-variant-numeric:tabular-nums}
+.numeric-table td,.numeric-table thead th:not(:first-child){text-align:right}
+.numeric-table tbody th,.experiment-table tbody th,.rfm-table tbody th{background:transparent;font-weight:400}
+.rfm-table td:nth-child(2),.rfm-table td:nth-child(3),.rfm-table td:nth-child(4),.experiment-table td{text-align:right;font-variant-numeric:tabular-nums}
+.metric-formulas{padding-left:1.4em}.metric-formulas li{margin:.55em 0}
+.process,.calculation{overflow-wrap:anywhere}
+a:focus-visible,.table-wrap:focus-visible{outline:2px solid #176b70;outline-offset:4px}
+.skip-link{position:absolute;left:-10000px}.skip-link:focus{position:static;display:inline-block}
+@media(max-width:600px){.references{font-size:15px}p{text-align:left}}
+@media print{.table-wrap{overflow:visible}table,.numeric-table{min-width:0;table-layout:fixed}.references{font-size:10pt}.contents{display:none}.citation a{color:inherit}.table-wrap{break-inside:auto}}
+
+.source-downloads{font-size:16px;border-top:1px solid #dce5e9;border-bottom:1px solid #dce5e9;margin:24px 0;padding:12px 0}.source-downloads summary{cursor:pointer;color:#176b70}.source-downloads li{margin:.5em 0}.math.display{display:block;overflow-x:auto;max-width:100%;padding:12px 0}.math.display math{min-width:max-content}pre code{font-size:inherit}blockquote{margin:24px 0;padding:2px 20px;border-left:3px solid #176b70;background:#f4f8f8}blockquote p{text-align:left}.numeric{font-variant-numeric:tabular-nums}.references li{list-style:none}.table-wrap:focus-visible{outline:2px solid #176b70;outline-offset:4px}@media(max-width:600px){table{font-size:15px}.subtitle{font-size:15px}.source-downloads{font-size:15px}blockquote{padding:2px 14px}}@media print{.source-downloads{display:none}a{text-decoration:none}a[href]::after{content:none}}
+
+@media(max-width:600px){.subtitle{font-size:15px}}
+</style></head>
+<body id="top"><a class="skip-link" href="#main">跳至正文</a>
+<nav aria-label="课程导航"><a href="/teaching/business-skills/">返回课程首页</a> · <a href="lecture-07.html">第七讲</a></nav><main id="main"><h1>项目打磨、期末展示与课程总结</h1><p class="subtitle">第八讲　王小宁　2026年秋季</p>
+<nav class="contents" aria-label="本讲目录"><strong>阅读路径</strong><ol><li><a href="#opening">开场　店长愿意让谁用这个原型</a></li><li><a href="#demo">一、用同一笔工单演示成功与接管</a></li><li><a href="#evaluation">二、改了一个环节，怎样判断是否值得保留</a></li><li><a href="#value">三、替店长算一笔账</a></li><li><a href="#defense">四、把演示变成一次可以答辩的试点请求</a></li><li><a href="#practice">五、课堂练习　用自己的项目走完一次评审</a></li><li><a href="#assignment">六、个人期末交付与课程总结</a></li><li><a href="#references">课程资料与参考文献</a></li></ol></nav>
+<section id="opening" class="level2">
+<h2>开场　店长愿意让谁用这个原型</h2>
+<p>假设你是校园文创店的店长。一位同学打开售后助手，输入一笔订单，几秒钟后屏幕上出现一段礼貌的答复。你愿意从明天开始把顾客工单交给它吗？先把原订单上的“付款截图已核验”改成“付款截图待核验”，再运行一次。现在，请看它把工单交给了谁，又把什么信息留给了下一位经办人。</p>
+<p>今天，我们把前七讲做过的原型带到这样一场评审会上。听完展示，业务负责人应当能作出一个具体决定：哪些工单可以先试，哪些仍由人处理，观察到什么情况就暂停。每位同学沿用自己的个人项目。下面用文创店售后助手讲解做法，财报、费用核验和营销项目都可以带着各自的原始材料完成同样的练习。</p>
+<p>请先打开期中写下的业务问题、第七讲保存的一条失败记录、目前能够运行的原型。试着说完这句话：“原来由_<strong><em>用</em></strong>_完成这项工作。我的原型接手其中的_<strong><em>。如果这个环节出错，</em></strong>_会从____发现问题。”</p>
+</section>
+<section id="demo" class="level2">
+<h2>一、用同一笔工单演示成功与接管</h2>
+<p>请一位同学读出这笔工单。顾客于10月20日收到普通非定制商品，10月24日申请退货。商品未拆封，可以再次销售，付款截图已核实与本店和该订单匹配。先让全班按制度手工判断，并记下处理用时和判断依据，再打开助手。收货次日开始计数，申请日是第4日。D1给出普通商品的期限与状态条件，D4给出凭证的核验条件。此时可以提交退货申请，下一步由客服审核。把这一步说成“退款已完成”，就把业务判断和实际操作混在了一起。<a href="https://xiaoningwang.github.io/files/business-skills/2026-autumn/lecture-03.html#practice-evaluation">第三讲门店规则与测试题</a></p>
+<p>现在只改一个字段，让付款截图处于待核验状态。规则版本、商品和日期都与刚才相同。请在点击运行之前写下预期，再观察实际答复。一个可用的交接应指明缺的是哪项匹配信息，由谁补查，以及经办人从哪里继续。若系统仍直接放行，就保留这次错误输出。沿记录向前查：它读到的是“待核验”还是空值？计算结论时是否用到了这个字段？界面有没有把“需要补查”显示成“同意退货”？</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">现场操作</th>
+<th style="text-align: left;">请打开的证据</th>
+<th style="text-align: left;">听众据此可以判断什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">运行凭证已核验的工单</td>
+<td style="text-align: left;">原始输入、D1和D4原文、答复与下一步状态</td>
+<td style="text-align: left;">期限、商品条件、凭证和处置是否一致</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">只改为“待核验”再运行</td>
+<td style="text-align: left;">改动前后的字段、两次输出、待办记录</td>
+<td style="text-align: left;">系统是否真的依赖凭证状态</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">补齐信息后重新处理</td>
+<td style="text-align: left;">同一工单编号、补查结果、新状态</td>
+<td style="text-align: left;">经办人能否接续处理，有无重复创建申请</td>
+</tr>
+</tbody>
+</table></div>
+<p>把例子换成财报简报也成立。第六讲讨论过将7—9月的利润增幅误写为1—9月累计增幅。演示时让听众看同一份公告的行名和两列表头，再指出原型在哪里核对期间。换成没有表头的摘录后，观察它会不会请求补页。这个动作把文档登记、字段提取、计算和人工审核串成一条可回查的工作流。<a href="https://xiaoningwang.github.io/files/business-skills/2026-autumn/lecture-06.html#exercise-report">第六讲财报纠错练习</a></p>
+</section>
+<section id="evaluation" class="level2">
+<h2>二、改了一个环节，怎样判断是否值得保留</h2>
+<p>原型修好刚才那一题，很容易给人一种“问题解决了”的印象。请把上一版也打开，固定输入、资料版本、工具权限和通过条件，让两版分别处理同一组工单。每笔都记录旧版和新版的实际结果。如果模型会给出不同答案，保留重复运行的逐次结果，单列同一输入有时通过、有时失败的情形。<a href="https://xiaoningwang.github.io/files/business-skills/2026-autumn/lecture-07.html#assignment">第七讲项目改进要求</a></p>
+<p>下面是一道读表题。给定12笔工单，每笔各运行一次。答复同时满足判断正确、依据可定位、下一步处理合适，才计为通过。</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">同一工单的两版结果</th>
+<th style="text-align: right;">工单数</th>
+<th style="text-align: left;">评审时怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">两版都通过</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">抽查同一结论能否回到同一条规则</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">旧版失败，新版通过</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">找到改动生效的具体输入</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">旧版通过，新版失败</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">单独展示这笔退步的工单</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">两版都失败</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">确定仍需人工接管的情形</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧版通过8/12，新版通过10/12，通过率由66.7%升至83.3%，提高约16.7个百分点。请注意新增的那一次失败。假如它把“截图待核验”改判为“可以直接退款”，店长即使看见总通过率提高，也有理由暂缓让原型接触退款操作。评审时请说出这笔错误会影响谁、能否在交付前发现、下一轮用什么样本复验。</p>
+<p>拿自己的项目照做时，先用第七讲已有记录，选出一条能解释改动的实例。若准备用“换一批工单也有效”作为试点理由，就留一批未参与修改的材料，写好预期后再测。报告分别列出调试样本和留出样本的数量与结果。同一工单重复运行的次数另记。</p>
+</section>
+<section id="value" class="level2">
+<h2>三、替店长算一笔账</h2>
+<p>一位同学说：“助手几秒就能生成答复，所以肯定能省钱。”店长请他坐到客服台，把一次完整工单从打开到关闭计时。店员还要看订单、核对草稿、处理例外。要判断节约了多少人力，应分别记录纯人工用时、每单使用助手的人工用时，以及例外工单追加的人工复核时间。机器等待如果不占用店员，可另列顾客等待时长。</p>
+<p><strong>课堂算例。</strong> 假设每周80单，纯人工平均每单6分钟。使用助手后，每单先花2分钟查看，另有25%的工单各追加4分钟复核。按人工时间价值40元/小时折算，每单工具费0.30元，每周另需2小时维护。请先算总人工时间，再判断是否值得试点。</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">每周项目</th>
+<th style="text-align: left;">算式</th>
+<th style="text-align: right;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">原办法处理时间</td>
+<td style="text-align: left;">80 × 6</td>
+<td style="text-align: right;">480分钟</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">新办法处理时间（含额外复核）</td>
+<td style="text-align: left;">80 × 2 ＋ 20 × 4</td>
+<td style="text-align: right;">240分钟</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">释放的处理时间折算值</td>
+<td style="text-align: left;">(480 − 240) ÷ 60 × 40</td>
+<td style="text-align: right;">160元</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">工具费与维护工时折算值</td>
+<td style="text-align: left;">80 × 0.30 ＋ 2 × 40</td>
+<td style="text-align: right;">104元</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">每周净价值估算</td>
+<td style="text-align: left;">160 − 104</td>
+<td style="text-align: right;">56元</td>
+</tr>
+</tbody>
+</table></div>
+<p>56元表示在这些假设下释放的工时价值扣除了增量成本。实际工资支出会不会下降，还要看排班。店长也可以选择让这4小时处理积压工单，再扣除维护占用的2小时，用实际结案量验证这项安排。</p>
+<p>再改一个条件。复核比例若升到60%，80单中有48单要额外复核，新办法需要352分钟。释放的128分钟约值85.33元，扣除104元后，净价值约为<strong>−18.67元/周</strong>。若复核比例维持25%，每单节约工时折算2元，扣除0.30元工具费，每单贡献1.70元。覆盖每周80元固定维护成本，需要约47.06单，即整单计算至少48单。把“有价值”写成这样的条件句，负责人就知道试点期间应当先量工单量还是复核比例。</p>
+</section>
+<section id="defense" class="level2">
+<h2>四、把演示变成一次可以答辩的试点请求</h2>
+<p>可以这样开头：“店员处理普通退货咨询时，最费时的是逐笔找有效条款。我们想先让助手给经办人起草答复，客服仍负责核验凭证和决定是否受理。请看同一订单在凭证已核验和待核验时的两次运行。”这段开场给出了使用者、原流程、改动和业务边界，听众也知道接下来该看什么。</p>
+<p>讲到结果时，带大家从一项主张走回底稿：点开一笔工单，看两版输出，找到适用制度，最后回到计分表。随后把试点请求说完整。以本例为例，可以先让一名店员对普通商品咨询使用内部草稿，逐笔确认后再回复。店长每周查看有效工单数、追加复核比例、误放行和人工总用时。若出现凭证待核验仍被放行的情况，暂停该路径，改回人工处理，由维护人定位并以相同输入复测。具体负责人、范围和暂停条件应由本项目的业务情境决定。</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">评审追问</th>
+<th style="text-align: left;">演示者现场打开什么</th>
+<th style="text-align: left;">回答应落到哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">店长问“如果单量减半还合算吗？”</td>
+<td style="text-align: left;">能改变单量的计算表</td>
+<td style="text-align: left;">用本讲假设代入40单，周净价值为−12元</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">客服问“普通订单和特殊订单怎么区分？”</td>
+<td style="text-align: left;">一笔正常工单和一笔转人工工单的实际记录</td>
+<td style="text-align: left;">指出触发交接的字段以及经办人收到的内容</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">运营问“有效制度更新后，谁来处理？”</td>
+<td style="text-align: left;">规则版本、适用日期和回测用例</td>
+<td style="text-align: left;">指定维护人，并说明更新后优先重测哪种例外</td>
+</tr>
+</tbody>
+</table></div>
+<p>现场若遇到没有测过的追问，可以直接说：“目前只验证了这类订单。要回答你的问题，我还需要哪种输入、按什么标准重跑。”如果演示时工具超时，先展示当前失败状态，再用一份标有运行日期的既有记录解释上次的表现。听众应当能分辨眼前这次运行和上次留下的证据。</p>
+</section>
+<section id="practice" class="level2">
+<h2>五、课堂练习　用自己的项目走完一次评审</h2>
+<p>请打开个人项目，按下表完成一次演练。已有的测试表、截图和计算文件可以直接使用。练习成果放进同一份期末材料。</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">在课堂上做什么</th>
+<th style="text-align: left;">当场留下什么</th>
+<th style="text-align: left;">怎样核对</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">写下最希望负责人接受的一项主张</td>
+<td style="text-align: left;">一句话写明使用者、任务和改善目标</td>
+<td style="text-align: left;">听众能说出你要改变原流程中的哪一步</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">演示一条正常输入，再只改一个关键条件</td>
+<td style="text-align: left;">两次输入、预期、实际输出及异常去向</td>
+<td style="text-align: left;">能定位两次结果出现差异的步骤</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">对照原办法或旧版，检查一次改进</td>
+<td style="text-align: left;">对照表、分母和一条仍然失败或不稳定的记录</td>
+<td style="text-align: left;">能找到计分所依据的原始输出</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">改变单量、复核率或单位成本中的一项</td>
+<td style="text-align: left;">修改前后两格结果，以及一句试点判断</td>
+<td style="text-align: left;">能说出哪个假设值得先到现场验证</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">回答一次追问并修订试点请求</td>
+<td style="text-align: left;">采纳了什么、有何依据、还缺什么</td>
+<td style="text-align: left;">演示结束后，负责人知道谁做什么以及何时暂停</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>试着改写这段结论。</strong> “新版准确率83%，节省了很多人力，可以全面使用。”先用本讲算例补充分母、比较对象和退步的一例，再写出一个允许试用的范围与一个暂停条件。改好后读给同学听，请对方只追问一句：“你刚才那项判断，我能在哪份记录里看到？”</p>
+</section>
+<section id="assignment" class="level2">
+<h2>六、个人期末交付与课程总结</h2>
+<p><strong>每人提交一份期末作品。期末智能体作品与项目报告占课程总成绩的30%。</strong> 把下面四项放在同一次提交中，报告可以用PDF或HTML，计算表可以用电子表格。选题可以沿用自己的客服、营销、风控、财报或其他商业项目。<a href="https://xiaoningwang.github.io/teaching/business-skills/#考核方式">课程考核方式</a></p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">交付内容</th>
+<th style="text-align: left;">让评审者可以做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">可展示的智能体原型及使用说明</td>
+<td style="text-align: left;">找到入口，使用给出的示例输入，看到正常输出和异常接管</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">项目报告及证据附件</td>
+<td style="text-align: left;">从业务问题找到原流程、资料来源和个人改动，再从关键结论找到测试记录、计算依据、风险控制和试点条件</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">演示材料</td>
+<td style="text-align: left;">按“业务问题—证据—演示—试点请求”展示作品，并能在追问时打开底稿</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AI使用说明与个人反思</td>
+<td style="text-align: left;">说明使用的工具及其承担的任务，选一处本人核验或纠正的结果，写清当时的判断和下一轮要验证的问题</td>
+</tr>
+</tbody>
+</table></div>
+<p>准备提交时，请用业务负责人的口吻读一遍报告：问题是否具体到一个岗位？证据能否回到原始材料？原型在材料不全时会怎样处理？前后对照中有哪些进步和退步？试点出现什么信号需要停下来？这些问题把技术实现、商业价值、风险控制、个人贡献和表达落实到了可以检查的作品上。</p>
+<p>回到开场那笔退货申请。第一次演示让我们看到助手能写答复。第二次只改了凭证状态，却让我们看清它是否理解受理条件、能否在证据不足时把工作交还给人。再把两次运行放回工单量、人工复核和维护成本里，我们才有条件回答店长的问题。最后，请在自己的报告里留下两句话：“基于现有证据，我建议先把作品用在_<strong><em>。如果观察到</em></strong>_，我会改变这个决定。”</p>
+</section>
+<section id="references" class="level2">
+<h2>课程资料与参考文献</h2>
+<ul>
+<li>王小宁：《商业技能书稿框架（详版）》，第四篇第10—12章。对应本讲的测试与复测、试点测算、业务汇报。</li>
+<li>《商业技能》课程讲义。售后规则见第三讲，指标与业务价值见第四讲，个人原型和异常运行见第五讲，财报证据见第六讲，测试与项目改进见第七讲。<a href="https://xiaoningwang.github.io/teaching/business-skills/">各讲课程目录</a></li>
+<li>Mitchell M, Wu S, Zaldivar A, et al. Model Cards for Model Reporting. <em>Proceedings of the Conference on Fairness, Accountability, and Transparency</em>, 2019, 220–229. 可据此思考怎样记录系统适用条件、评测环境和已知限制。<a href="https://doi.org/10.1145/3287560.3287596">论文</a></li>
+</ul>
+</section>
+</main><footer><a href="/teaching/business-skills/">返回课程首页</a> · <a href="lecture-07.html">第七讲</a> · <a href="#top">返回顶部</a></footer></body></html>
