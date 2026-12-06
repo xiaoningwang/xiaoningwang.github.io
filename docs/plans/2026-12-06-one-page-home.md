@@ -14,6 +14,7 @@
 - Extract CV, publications, teaching, blog, and resources into `_includes/one-page/`.
 - Leave each page's front matter and existing URL intact.
 - Render the existing Scholar Hero product data as its own home-page section.
+- Share the six book entries between the standalone book page and the Publications body, so the full bibliography appears directly in the home page.
 - Preserve the original home page's course and student-work resources within Teaching.
 
 ## 2. Assemble the continuous home page
@@ -28,6 +29,7 @@
 - Update `_data/navigation.yml` and `_includes/masthead.html` to use home-page hash URLs.
 - Add `assets/css/one-page.css` and `assets/js/one-page.js` through the custom head.
 - Keep navigation visible while scrolling, handle small screens without hiding menu items, offset anchor targets by the measured header height, respect reduced motion, and identify the current section.
+- Offset the fixed desktop author sidebar below the measured header height and preserve the avatar's natural aspect ratio.
 
 ## 4. Verify and publish
 - Check JavaScript syntax and render a preview using the existing published section content.

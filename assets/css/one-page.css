@@ -112,6 +112,20 @@ body {
   min-width: 0;
 }
 
+.sidebar .author__avatar img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+@media screen and (min-width: 1024px) {
+  .sidebar {
+    top: calc(var(--site-header-height) + 20px);
+    padding-top: 0;
+    max-height: calc(100vh - var(--site-header-height) - 40px);
+  }
+}
+
 .home-intro__hint {
   margin-top: 1.4rem;
   color: var(--muted, #66736c);
