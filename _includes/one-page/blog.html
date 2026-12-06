@@ -17,6 +17,10 @@
   </section>
 
   {% assign wx = site.data.wechat_articles %}
+  {% assign wx_preview_count = 10 %}
+  {% if include.single_page %}
+    {% assign wx_preview_count = 5 %}
+  {% endif %}
   {% if wx and wx.articles %}
   <section class="blog-wechat" id="wechat-articles" aria-labelledby="wechat-articles-title">
     <div class="blog-wechat__head">
@@ -31,7 +35,7 @@
     </div>
 
     <ul class="blog-wechat__list">
-      {% for a in wx.articles limit:10 %}
+      {% for a in wx.articles limit:wx_preview_count %}
       <li class="blog-wechat__item">
         <a href="{{ a.url | escape }}" target="_blank" rel="noopener noreferrer">
           <time datetime="{{ a.date }}">{{ a.date | slice: 5, 5 | replace: '-', '.' }}</time>
@@ -42,16 +46,19 @@
       {% endfor %}
     </ul>
 
-    {% if include.single_page %}
-    <div class="blog-wechat__expanded" aria-label="其余公众号文章，按年份排列">
-    {% else %}
-    <details class="blog-wechat__all">
-      <summary>展开其余 {{ wx.articles | size | minus: 10 }} 篇（按年份）</summary>
-    {% endif %}
+    <details class="blog-wechat__all{% if include.single_page %} home-disclosure{% endif %}" id="more-wechat-articles">
+      <summary>
+        {% if include.single_page %}
+          <span class="home-disclosure__closed">查看更多文章（其余 {{ wx.articles | size | minus: wx_preview_count }} 篇）</span>
+          <span class="home-disclosure__open">收起其余文章</span>
+        {% else %}
+          展开其余 {{ wx.articles | size | minus: wx_preview_count }} 篇（按年份）
+        {% endif %}
+      </summary>
       <ul class="blog-wechat__list blog-wechat__list--all">
         {% assign wx_year = "" %}
         {% for a in wx.articles %}
-          {% if forloop.index > 10 %}
+          {% if forloop.index > wx_preview_count %}
             {% assign this_year = a.date | slice: 0, 4 %}
             {% if this_year != wx_year %}
               <li class="blog-wechat__year"><h3>{{ this_year }}</h3></li>
@@ -67,11 +74,7 @@
           {% endif %}
         {% endfor %}
       </ul>
-    {% if include.single_page %}
-    </div>
-    {% else %}
     </details>
-    {% endif %}
   </section>
   {% endif %}
 

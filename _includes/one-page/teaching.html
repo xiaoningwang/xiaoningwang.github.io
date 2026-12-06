@@ -185,7 +185,16 @@
 </div>
 
 <!-- 所有课程列表 -->
+{% if include.single_page %}
+<details class="course-category home-disclosure" id="all-courses">
+  <summary>
+    <span class="home-disclosure__closed">查看更多课程</span>
+    <span class="home-disclosure__open">收起全部课程</span>
+  </summary>
+  <div class="home-disclosure__content">
+{% else %}
 <div class="course-category">
+{% endif %}
   <h2>全部课程</h2>
   <ul class="course-list">
     {% for post in site.teaching reversed %}
@@ -201,4 +210,9 @@
     {% endunless %}
     {% endfor %}
   </ul>
+{% if include.single_page %}
+  </div>
+</details>
+{% else %}
 </div>
+{% endif %}

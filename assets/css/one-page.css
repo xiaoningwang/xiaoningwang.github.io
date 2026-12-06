@@ -237,8 +237,49 @@ body {
   font-size: 1.5rem;
 }
 
-.home-page .blog-wechat__expanded {
-  margin: 1.5rem 0 3rem;
+.home-page .home-disclosure {
+  margin: 1.1rem 0;
+}
+
+.home-page .home-disclosure > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .6rem .9rem;
+  border: 1px solid var(--rule, #dce2d9);
+  border-radius: 5px;
+  background: #edf3ec;
+  color: var(--accent, #246653);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.home-page .home-disclosure > summary:hover {
+  background: #e2ede3;
+}
+
+.home-page .home-disclosure > summary:focus-visible {
+  outline: 3px solid #a16b30;
+  outline-offset: 3px;
+}
+
+.home-page .home-disclosure__open {
+  display: none;
+}
+
+.home-page .home-disclosure[open] > summary .home-disclosure__closed {
+  display: none;
+}
+
+.home-page .home-disclosure[open] > summary .home-disclosure__open {
+  display: inline;
+}
+
+.home-page .home-disclosure__content {
+  margin-top: 1rem;
 }
 
 .home-page .blog-year__heading {
@@ -251,6 +292,114 @@ body {
 
 .home-page .research-library {
   margin-top: 0;
+}
+
+/* The home page keeps the resource index concise; the standalone page retains its layout. */
+.home-page #links .home-section__header {
+  margin-bottom: .9rem;
+}
+
+.home-page #links .home-section__header h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+}
+
+.home-page #links .research-library__hero {
+  margin-bottom: .75rem;
+  padding: 1.1rem 1.35rem;
+}
+
+.home-page #links .research-library__eyebrow {
+  margin: 0 0 .4rem;
+  font-size: .875rem;
+}
+
+.home-page #links .research-library__lead {
+  max-width: none;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.home-page #links .research-library__nav {
+  gap: .3rem 1rem;
+  margin-top: .7rem;
+}
+
+.home-page #links .research-library__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: .9rem;
+}
+
+.home-page #links .research-library__note {
+  gap: .65rem;
+  margin-bottom: 1.4rem;
+  padding: .7rem .9rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-page #links .research-library__section {
+  margin-bottom: 1.8rem;
+}
+
+.home-page #links .research-library__section-heading {
+  gap: .2rem 1rem;
+  margin-bottom: .7rem;
+  padding-bottom: .7rem;
+}
+
+.home-page #links .research-library__section-heading h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.home-page #links .resource-card {
+  min-height: 0;
+  padding: .9rem 1rem;
+}
+
+.home-page #links .resource-card__type {
+  margin: 0 0 .35rem;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.home-page #links .resource-card h4 {
+  margin: 0 0 .4rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.home-page #links .resource-card p:not(.resource-card__type):not(.resource-card__meta) {
+  margin-bottom: .5rem;
+  font-size: .95rem;
+  line-height: 1.65;
+}
+
+.home-page #links .resource-card__meta {
+  margin-bottom: 0;
+  padding-top: .4rem;
+  font-size: .875rem;
+}
+
+.home-page #links .resource-list__item {
+  gap: .6rem;
+  padding: .6rem .15rem;
+}
+
+.home-page #links .reading-shelf a {
+  min-height: 0;
+  padding: .8rem 1rem;
+}
+
+.home-page #links .reading-shelf span {
+  margin-top: .5rem;
+  font-size: .875rem;
 }
 
 @media (max-width: 760px) {
@@ -296,6 +445,14 @@ body {
 
   .home-page .blog-index__hero {
     padding: 1.4rem;
+  }
+
+  .home-page #links .research-library__hero {
+    padding: 1rem 1.1rem;
+  }
+
+  .home-page #links .resource-card p:not(.resource-card__type):not(.resource-card__meta) {
+    font-size: 1rem;
   }
 }
 
