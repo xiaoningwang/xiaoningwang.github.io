@@ -1,27 +1,26 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-
+# Header links point to sections on the continuous home page.
+# Existing content pages remain available at their original URLs.
 main:
   - title: "中文"
-    url: /cv/
-    
-  - title: "Publications"
-    url: /publications/
+    url: /#cv
+    section: cv
 
- # - title: "Talks"
-  #  url: /talks/    
+  - title: "Publications"
+    url: /#publications
+    section: publications
 
   - title: "Teaching"
-    url: /teaching/    
-    
+    url: /#teaching
+    section: teaching
+
   - title: "书卷侠"
-    url: https://scholarhero.cn/
-    
+    url: /#scholarhero
+    section: scholarhero
+
   - title: "Blog"
-    url: /blog/
-    
+    url: /#blog
+    section: blog
+
   - title: "Links"
-    url: /links/
+    url: /#links
+    section: links

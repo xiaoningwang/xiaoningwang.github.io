@@ -1,0 +1,23 @@
+{% capture section_body %}
+  {% include {{ include.source }} single_page=true %}
+  {% if include.id == "teaching" %}
+    {% include one-page/teaching-resources.html %}
+  {% endif %}
+{% endcapture %}
+{% assign section_html = section_body | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' | replace: '<h1', '<h3' | replace: '</h1>', '</h3>' %}
+{% if include.id == "links" %}
+  {% assign section_html = section_html | replace: 'id="books"', 'id="resource-books"' | replace: 'href="#books"', 'href="#resource-books"' %}
+{% endif %}
+{% assign section_html = section_html | replace: 'href="/cv/"', 'href="#cv"' | replace: 'href="/publications/"', 'href="#publications"' | replace: 'href="/teaching/"', 'href="#teaching"' | replace: 'href="/blog/"', 'href="#blog"' | replace: 'href="/links/"', 'href="#links"' | replace: 'href="/"', 'href="#top"' %}
+<section id="{{ include.id }}" class="home-section" aria-labelledby="{{ include.id }}-title" tabindex="-1">
+  <header class="home-section__header">
+    <p class="home-section__label">{{ include.label }}</p>
+    <h2 id="{{ include.id }}-title">{{ include.title }}</h2>
+  </header>
+  <div class="home-section__body">
+    {{ section_html }}
+    {% if include.id == "scholarhero" %}
+      <p class="home-section__site-link"><a href="https://scholarhero.cn/">访问书卷侠官网</a></p>
+    {% endif %}
+  </div>
+</section>
