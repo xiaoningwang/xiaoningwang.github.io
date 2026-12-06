@@ -1,0 +1,70 @@
+{% assign wx = site.data.wechat_articles %}
+{% assign preview_count = 5 %}
+{% assign article_count = wx.articles.size | plus: site.posts.size %}
+{% comment %}Normalize dates into sortable keys without changing either content source.{% endcomment %}
+{% capture article_keys -%}
+  {%- for article in wx.articles -%}
+    |{{- article.date | date: "%Y-%m-%d" -}}~wechat~{{- forloop.index0 -}}
+  {%- endfor -%}
+  {%- for post in site.posts -%}
+    |{{- post.date | date: "%Y-%m-%d" -}}~blog~{{- forloop.index0 -}}
+  {%- endfor -%}
+{%- endcapture %}
+{% assign sorted_articles = article_keys | remove_first: "|" | split: "|" | sort | reverse %}
+{% assign latest_date = sorted_articles.first | split: "~" | first %}
+
+<div class="blog-index">
+  <section class="blog-index__hero" aria-label="Blog introduction">
+    <p class="blog-index__eyebrow">Blog</p>
+    <p class="blog-index__intro">这里整理课程建设、数据分析、市调大赛与智能工具相关的文章，方便快速查找、复习和分享。</p>
+    <div class="blog-index__stats" aria-label="Blog summary">
+      <span>{{ article_count }} 篇文章</span>
+      {% if article_count > 0 %}<span>最近更新 {{ latest_date }}</span>{% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a>
+      <a href="#wechat-articles">查看文章合集</a>
+    </div>
+  </section>
+
+  <section class="blog-wechat" id="wechat-articles" aria-labelledby="wechat-articles-title">
+    <div class="blog-wechat__head">
+      <p class="blog-wechat__eyebrow">公众号 · {{ wx.account }} · 站内文章</p>
+      <h2 id="wechat-articles-title" class="blog-wechat__title">{{ wx.album }}合集</h2>
+      <p class="blog-wechat__note">来自微信公众号「{{ wx.account }}」及本站博客，按日期排列，点击标题阅读全文。</p>
+      <div class="blog-wechat__stats" aria-label="文章汇总">
+        <span>{{ article_count }} 篇</span>
+        {% if article_count > 0 %}<span>最近更新 {{ latest_date }}</span>{% endif %}
+        <a href="{{ wx.album_url | escape }}">在微信查看合集 ↗</a>
+      </div>
+    </div>
+
+    {% if article_count > 0 %}
+    <ul class="blog-wechat__list">
+      {% for article_key in sorted_articles limit:preview_count %}
+        {% include one-page/article-row.html key=article_key %}
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="blog-index__empty">暂无文章。</p>
+    {% endif %}
+
+    {% if article_count > preview_count %}
+    <details class="blog-wechat__all home-disclosure" id="more-wechat-articles">
+      <summary>
+        <span class="home-disclosure__closed">查看更多文章（其余 {{ article_count | minus: preview_count }} 篇）</span>
+        <span class="home-disclosure__open">收起其余文章</span>
+      </summary>
+      <ul class="blog-wechat__list blog-wechat__list--all">
+        {% assign written_article_year = "" %}
+        {% for article_key in sorted_articles offset:preview_count %}
+          {% assign article_year = article_key | slice: 0, 4 %}
+          {% if article_year != written_article_year %}
+            <li class="blog-wechat__year"><h3>{{ article_year }}</h3></li>
+          {% endif %}
+          {% include one-page/article-row.html key=article_key %}
+          {% assign written_article_year = article_year %}
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+  </section>
+</div>

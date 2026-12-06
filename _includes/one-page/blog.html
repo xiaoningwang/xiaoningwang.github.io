@@ -1,3 +1,6 @@
+{% if include.single_page %}
+  {% include one-page/combined-articles.html %}
+{% else %}
 {% include base_path %}
 
 <div class="blog-index">
@@ -134,3 +137,4 @@
     <p class="blog-index__empty">暂无文章。</p>
   {% endfor %}
 </div>
+{% endif %}

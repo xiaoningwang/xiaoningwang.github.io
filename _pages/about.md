@@ -13,7 +13,6 @@ redirect_from:
 <div class="home-page">
   <section id="top" class="home-intro" aria-label="个人简介" tabindex="-1">
     {% include one-page/intro.html %}
-    <p class="home-intro__hint">向下浏览全部内容，或用顶部菜单快速定位。</p>
   </section>
 
   {% include one-page/section.html id="cv" label="中文" title="学术简历" source="one-page/cv.html" %}

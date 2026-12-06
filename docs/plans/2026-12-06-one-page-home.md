@@ -18,7 +18,8 @@
 
 ## 2. Assemble the continuous home page
 - Update `_pages/about.md` with introduction, CV, Publications, Teaching, Scholar Hero, Blog, and Links, in header order.
-- Show five recent WeChat articles on the home page, with the remaining articles in a native disclosure; retain the standalone blog's ten-article preview.
+- Merge WeChat articles and local blog posts into one home-page list sorted by normalized publication date. Show five recent entries and keep the remaining entries in one native disclosure; retain the standalone blog's original archive layout.
+- Keep the Chinese introduction, without the English summary or the scrolling hint. Remove the redundant paper-list link from the books section.
 - Keep the home page's full course list behind a native disclosure while leaving core course cards visible. Retain the standalone teaching page's expanded list.
 - Use compact spacing for the home page's research resources, including its introduction, category headings, cards, and reading shelf.
 - Adjust embedded heading levels and resolve the publications/resources `books` ID collision.

@@ -1,0 +1,23 @@
+{% assign row_parts = include.key | split: "~" %}
+{% assign row_index = row_parts[2] | plus: 0 %}
+{% if row_parts[1] == "wechat" %}
+  {% assign row_article = site.data.wechat_articles.articles[row_index] %}
+  {% assign row_title = row_article.title %}
+  {% assign row_url = row_article.url %}
+{% else %}
+  {% assign row_article = site.posts[row_index] %}
+  {% assign row_title_parts = row_article.title | split: "|" %}
+  {% if row_title_parts.size > 1 %}
+    {% assign row_title = row_title_parts[1] | strip %}
+  {% else %}
+    {% assign row_title = row_article.title | strip %}
+  {% endif %}
+  {% assign row_url = row_article.url | relative_url %}
+{% endif %}
+<li class="blog-wechat__item" data-article-source="{{ row_parts[1] }}">
+  <a href="{{ row_url | escape }}"{% if row_parts[1] == "wechat" %} target="_blank" rel="noopener noreferrer"{% else %} rel="permalink"{% endif %}>
+    <time datetime="{{ row_parts[0] }}">{{ row_parts[0] | slice: 5, 5 | replace: '-', '.' }}</time>
+    <span class="blog-wechat__item-title">{{ row_title | escape }}</span>
+    <span class="blog-wechat__item-arrow" aria-hidden="true">{% if row_parts[1] == "wechat" %}↗{% else %}→{% endif %}</span>
+  </a>
+</li>
