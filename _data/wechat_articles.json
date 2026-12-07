@@ -2,9 +2,14 @@
   "account": "抽样调查之家",
   "album": "市调大赛",
   "album_url": "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyMjA5ODg3NA==&action=getalbum&album_id=2020993093524652037",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "note": "来自微信公众号「抽样调查之家」的「市调大赛」合集，点击标题跳转微信阅读原文。",
   "articles": [
+    {
+      "title": "市调大赛｜获奖作品《儒风润研学，三维探新章——曲阜儒家文化研学质量三维诊断与协同优化研究》",
+      "date": "2026-12-07",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjA5ODg3NA==&mid=2247501380&idx=1&sn=311aa8175cca8aa679af828927de519f&chksm=c1fb0b91f68c828796bf4f85916166d329cbfbe0b376717c562078b9d54387a1ce8509acae45"
+    },
     {
       "title": "市调大赛|晋级作品《有“驿”可依，有“站”可停：大连市外卖“骑手驿站”使用意愿与优化策略调研》",
       "date": "2026-12-06",
