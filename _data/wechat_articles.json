@@ -2,9 +2,44 @@
   "account": "抽样调查之家",
   "album": "市调大赛",
   "album_url": "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyMjA5ODg3NA==&action=getalbum&album_id=2020993093524652037",
-  "updated": "2026-12-07",
+  "updated": "2026-12-13",
   "note": "来自微信公众号「抽样调查之家」的「市调大赛」合集，点击标题跳转微信阅读原文。",
   "articles": [
+    {
+      "title": "市调大赛｜样本量设计中的设计效应该如何使用",
+      "date": "2026-12-13",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjA5ODg3NA==&mid=2247501459&idx=1&sn=f621ccb5daea53c5b9d58a1470cd9988&chksm=c1fb0b46f68c82509cd011c8be51e744d3972f691880918876bf519200f9dd736f32422ada3a"
+    },
+    {
+      "title": "网络新闻标题夸张度对传播效果的影响分析",
+      "date": "2026-12-12",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjA5ODg3NA==&mid=2247501458&idx=2&sn=af4e356f6046c70f376acab9b98b93d0&chksm=c1fb0b47f68c8251ea6a7e85f51b50cdf26c413eb19b15ecc74be934c81a35e1545c3e46a947"
+    },
+    {
+      "title": "市调大赛｜关于预调查的样本量问题",
+      "date": "2026-12-12",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjA5ODg3NA==&mid=2247501458&idx=1&sn=34f7fe824c6679080f3f3da6cd6a5f3f&chksm=c1fb0b47f68c8251bc7f893d01b317582c5c81c88042d84019fbf2ffe698987708c78e425d38"
+    },
+    {
+      "title": "市调大赛|选题确定后如何凝练研究问题？",
+      "date": "2026-12-11",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjA5ODg3NA==&mid=2247501452&idx=1&sn=50240136e2437512dbe3840964e1aa09&chksm=c1fb0b59f68c824f4cef6091d33aab4f2806fc49d135317719b562964895fe7560ccc33aba53"
+    },
+    {
+      "title": "市调大赛：究竟什么时候开始做问卷？",
+      "date": "2026-12-10",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjA5ODg3NA==&mid=2247501439&idx=1&sn=a84597bf4461d2c511ac52d9a5f68d5a&chksm=c1fb0baaf68c82bcd6ed51d3975ab1d93ab8a8a357f6e4383a735f4c91cd600908fac6ef0b3e"
+    },
+    {
+      "title": "市调大赛｜为什么一定要查文献、查资料？从新版评分标准看文献研究的重要性",
+      "date": "2026-12-09",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjA5ODg3NA==&mid=2247501430&idx=1&sn=41eeb802db4dcf864575afcc5d939997&chksm=c1fb0ba3f68c82b54c660602271c258ef52f0ad2c0057a7d5bbffb3c891bf7ee0ffe228c0989"
+    },
+    {
+      "title": "市调大赛｜一位老师带5组，师生临时失约怎么办？",
+      "date": "2026-12-07",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjA5ODg3NA==&mid=2247501387&idx=1&sn=3ca47c95bfd8a21adac2f3007072c58e&chksm=c1fb0b9ef68c82884f1f5d3006ca6741c295e81fd7833f5b2a7aaa100113cd6b33099d571d96"
+    },
     {
       "title": "市调大赛｜获奖作品《儒风润研学，三维探新章——曲阜儒家文化研学质量三维诊断与协同优化研究》",
       "date": "2026-12-07",
