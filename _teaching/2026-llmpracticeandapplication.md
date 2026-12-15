@@ -15,6 +15,15 @@ redirect_from:
 
 本课程从传媒实践、学术研究与公共文化服务中的具体问题出发，学习如何把大模型与资料、工具和人工判断连接起来，完成有来源、可复核、可迭代的智能体作品。每个项目都要回答：**谁需要它、依据是什么、怎样证明有效**。
 
+## 第五讲　期中方案汇报 {#lecture-05}
+
+<details markdown="0" id="lecture-05-handout">
+<summary><strong>展开第五讲课堂讲义全文</strong></summary>
+{% include llmpracticeandapplication/lecture-05-body.html %}
+</details>
+
+[单独阅读第五讲讲义](/files/llmpracticeandapplication/2026-autumn/lecture-05-notes.html)　·　[下载课堂练习包（汇报与互评记录单、数据和 R 脚本）](/files/llmpracticeandapplication/2026-autumn/lecture-05-practice.zip)
+
 ## 第四讲　工具调用与传媒数据分析 {#lecture-04}
 
 <details markdown="0" id="lecture-04-handout">

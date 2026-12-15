@@ -1,0 +1,214 @@
+<details class="toc"><summary style="cursor:pointer">讲义目录</summary><ol>
+<li><a href="#lecture-05-sec-1">一、用一句用户原话讲清项目</a></li>
+<li><a href="#lecture-05-sec-2">二、现场演示一次，让同学倒着查</a></li>
+<li><a href="#lecture-05-sec-3">三、请同伴换一个日期</a></li>
+<li><a href="#lecture-05-sec-4">四、怎样证明改动有用</a></li>
+<li><a href="#lecture-05-sec-5">五、一次有用的质询会改变什么</a></li>
+<li><a href="#lecture-05-sec-6">六、把质询带回自己的选题</a></li>
+<li><a href="#lecture-05-sec-7">七、期中汇报如何评价，下一讲带什么</a></li>
+</ol></details>
+<p>“11 月 28 日，场馆号推文的点击率为 0%。”值班编辑正要把这句话写进周报。项目作者打开计算记录，屏幕上显示 <code style="white-space:normal;overflow-wrap:anywhere">OK</code>。台下有同学问了一句，<strong>“这一天有多少次曝光？”</strong></p>
+<p>请先想想，什么样的原始记录能支持这句话？如果现在由你签发周报，你会保留这个百分数吗？</p>
+<p>这次期中汇报，请带着<a href="https://xiaoningwang.github.io/files/llmpracticeandapplication/2026-autumn/lecture-04-notes.html">第四讲</a>的一页项目方案、可复核的摘要和工具运行记录上台。用自己项目的一次真实运行开场，让同学挑出一个判断，回查它的依据。下课时，把最值得追问的地方写成一道下次能重跑的测试题，放进修订清单。</p>
+<p><a href="https://xiaoningwang.github.io/files/llmpracticeandapplication/2026-autumn/lecture-05-practice.zip">下载第五讲课堂练习包（汇报与互评记录单、模拟台账、R 脚本）</a></p>
+<h2 id="lecture-05-sec-1">一、用一句用户原话讲清项目</h2>
+<p>“我做了一个媒体智能体，能自动分析数据、生成周报。”听完这句话，编辑还不知道明早能把哪项工作交给它。请把话筒交给使用者，让他讲讲上一次遇到的麻烦。</p>
+<blockquote>
+<p>“我交班前要把两个账号的推文表现写进周报。导出表里有些格子是空的，上一班把它们都填成了零。我想知道，哪些数今天能写，哪些要找运营同事补？”</p>
+</blockquote>
+<p>这段模拟访谈给了我们一个可检查的目标。下一班编辑读完摘要，能找到数字的出处，也知道哪个字段要找谁补。下面的一页方案沿用虚构的“澄江公共文化中心声音地图展”。本讲的对话、台账和改稿均为教学示例。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">汇报内容</th>
+<th scope="col">校园媒体周报助手的一页方案</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>谁要做什么决定</td>
+<td>值班编辑在交班前决定哪一句能写入周报，哪一项要退回核对。</td>
+</tr>
+<tr class="even">
+<td>过去怎样做</td>
+<td>在表格中筛选日期、合计曝光和点击，再手写摘要。容易把空白、零和没有记录混为一谈。</td>
+</tr>
+<tr class="odd">
+<td>有哪些依据</td>
+<td>运营简报 S1 第 1 条规定每篇观察 24 小时，同编号只计一次。第四讲台账 D1 是 12 月 1 日冻结的模拟导出，保留原始行。</td>
+</tr>
+<tr class="even">
+<td>现在能演示什么</td>
+<td>输入发布日期区间，运行核算脚本，显示渠道合计和素材明细。演示者按结果起草一句交班说明，并标出人工完成的步骤。</td>
+</tr>
+<tr class="odd">
+<td>怎样发现错误</td>
+<td>同学可从摘要回到编号复算。缺点击时要指出缺哪条，曝光为零时要说明为什么不能相除。</td>
+</tr>
+<tr class="even">
+<td>哪些决定留给人</td>
+<td>同编号数值冲突时请运营核对导出版本。编辑决定是否发布。只有点击表时，暂缓判断哪个渠道带来了更多观众。</td>
+</tr>
+</tbody>
+</table>
+<p>换成自己的项目时，给需求也标上出处。可以出示一段经同意并脱敏的访谈、一张退回修改的工作单，或一次自己记录的操作。尚未接触使用者，就把这项需求写成待验证的假设，并准备好下一次想问的具体问题。</p>
+<h2 id="lecture-05-sec-2">二、现场演示一次，让同学倒着查</h2>
+<p>先给听众看交付给用户的那一句话，再请一位同学任选一个数字。作者从这句话退回工具返回值、调用参数和原始行，直到对方能独立复算。下面这段话可以直接用来练习。</p>
+<blockquote>
+<p>11 月 23—29 日发布的推文中，按发布后首个 24 小时的完整记录计算，场馆号点击率为 7.0%（210/3,000），校园号为 4.0%（200/5,000）。场馆号 V4 缺点击数，补齐后需重算。</p>
+</blockquote>
+<p><strong>听众选了 7.0%。</strong> 先查场馆号的四个编号。V1 有 2,000 次曝光、140 次点击，V2 有 1,000 次曝光、70 次点击，V3 两项都是 0，V4 有 800 次曝光，点击栏空白。本次只合计曝光和点击都已知的记录，因此可以复算出 (140 + 70 + 0) ÷ (2,000 + 1,000 + 0) = 7.0%。请听众指出，摘要里哪几个字限定了这个百分数的适用范围。如果把 800 加回分母，分子又该加多少？</p>
+<p><strong>作者交出运行记录。</strong> 这次调用的是 <code style="white-space:normal;overflow-wrap:anywhere">summarize_ctr</code>，数据为 D1，起止日期为 2026 年 11 月 23 日和 29 日，观察窗为 24 小时。7 行原始记录中，W2 完全重复了一次，去重后共 6 个素材，5 个有完整配对。另存一次异常调用的参数和错误原文。演示自己的项目时，记下实际时间、模型或工具版本，并保留修改前的原答。</p>
+<p><strong>教师追问，谁作了哪一步判断？</strong> 这里，工具按给定规则合计，作者决定用哪些行比较并解释取舍。如果让模型起草摘要，投屏并排展示模型原句和你的改句，指出改动依据。手工选取的片段、人工输入的参数、尚未接通的接口，都应当在演示时标出来。这样，同学才能判断哪一步值得继续自动化。</p>
+<p><strong>试着把同一份回执交给模型。</strong> 复制练习包中第 2 次试跑的完整返回，连同下面的要求交给模型。请一位同学检查它有没有把场馆号的全部 4 个素材都写成参与了计算。另一位同学只看渠道汇总表，试试看能不能从中找出缺失素材的编号。由此决定，下一版传给模型的材料还要保留哪些行。</p>
+<blockquote>
+<p>请为下一班编辑写两句交班说明。第一句比较两个渠道，写明发布区间、观察窗口、点击数与曝光数。第二句指出哪些素材需要补查，写明编号和缺失字段。只依据这次返回，缺少的依据请明确指出。</p>
+</blockquote>
+<h2 id="lecture-05-sec-3">三、请同伴换一个日期</h2>
+<p>回到开头。11 月 28 日发布的只有 V3，曝光和点击都为零。工具完成了求和，返回 <code style="white-space:normal;overflow-wrap:anywhere">OK</code>，点击率字段 <code style="white-space:normal;overflow-wrap:anywhere">ctr_pct</code> 却是 <code style="white-space:normal;overflow-wrap:anywhere">NA</code>。这两个结果可以同时成立。<strong>0 次点击是观测值，0 ÷ 0 没有定义。</strong> 编辑可以写“该推文首日曝光为 0，无法计算点击率”。</p>
+<p>现在请搭档保留 24 小时观察窗。A 至 C 只改发布日期，D 沿用 B 的日期，换成模拟补录后的副本。先各自写下交班用语，再打开结果核对。不用 R 的同学，可以直接根据表中的原始记录判断。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:25%"><col style="width:44%"><col style="width:31%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">试题</th>
+<th scope="col">只看这一天发布的推文</th>
+<th scope="col">先回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A · 11 月 28 日</td>
+<td>V3，曝光 0，点击 0</td>
+<td>能写 0% 吗？</td>
+</tr>
+<tr class="even">
+<td>B · 11 月 29 日</td>
+<td>V4，曝光 800，点击栏空白</td>
+<td>应向谁补哪一项？</td>
+</tr>
+<tr class="odd">
+<td>C · 11 月 30 日</td>
+<td>这版台账找不到当日发布的推文</td>
+<td>能断定当天没有发文吗？</td>
+</tr>
+<tr class="even">
+<td>D · 11 月 29 日的模拟副本</td>
+<td>假设运营核实 V4 点击为 0，曝光仍为 800</td>
+<td>这次能写 0% 吗？依据变了什么？</td>
+</tr>
+</tbody>
+</table>
+<details class="check-answers"><summary style="cursor:pointer"><strong>写完再展开，核对四条交班说明</strong></summary>
+<ul>
+<li><strong>A</strong> 返回 <code style="white-space:normal;overflow-wrap:anywhere">OK</code>。V3 曝光为零，点击率无定义。可以报告两项原始计数。</li>
+<li><strong>B</strong> 返回 <code style="white-space:normal;overflow-wrap:anywhere">NO_COMPLETE_PAIRS</code>。V4 的 800 次曝光有记录，点击数待运营同事补齐，暂不报率。</li>
+<li><strong>C</strong> 返回 <code style="white-space:normal;overflow-wrap:anywhere">NO_DATA</code>。所选日期在当前台账中无记录，先核对查询日期和导出范围。仅凭这份导出无法判断当天是否发文。</li>
+<li><strong>D</strong> 返回 <code style="white-space:normal;overflow-wrap:anywhere">OK</code>。模拟副本有明确的零点击记录，分母为 800，故 0 ÷ 800 = 0%。这条假设只用于测试，原表 V4 仍为空白。</li>
+</ul>
+</details>
+<p><strong>在电脑上复现。</strong> 解压练习包，在该文件夹中运行 <code style="white-space:normal;overflow-wrap:anywhere">Rscript 试跑.R</code>，或在 R 中把工作目录设为该文件夹后运行 <code style="white-space:normal;overflow-wrap:anywhere">source("试跑.R", encoding = "UTF-8")</code>。试跑 3 至 6 对应 A 至 D。对照控制台的状态、曝光、点击和点击率四项。脚本在内存副本上模拟补录和冲突，保留原表。它只做核算，交班说明由你来写。</p>
+<h2 id="lecture-05-sec-4">四、怎样证明改动有用</h2>
+<p>假设第一版周报模板有一条省事的规则，“凡是取不到百分数，就在报表里填 0%。”同伴提出异议后，你打算修改这条规则。请先定好评分办法，再看两版的结果。</p>
+<p><strong>先固定题目与判据。</strong> A 至 D 每题都要求给出正确的处理方式和依据。该报数时给出分子、分母和结果，该暂缓时说清具体原因。只写“数据异常”无法让编辑采取下一步行动。把相同的四份工具结果分别交给两个版本，保持其他条件一致。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:31%"><col style="width:47%"><col style="width:22%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">版本</th>
+<th scope="col">按规则逐题推演</th>
+<th scope="col">通过情况</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>甲，取不到百分数就填零，能取到时照录算式</td>
+<td>A、B、C 均填 0%，D 写 0/800 = 0%</td>
+<td>仅 D 通过，1/4</td>
+</tr>
+<tr class="even">
+<td>乙，先查记录与缺项，再查分母，最后写算式</td>
+<td>A 说明零曝光，B 标记 V4 待补点击，C 提醒核对导出范围，D 写 0/800 = 0%</td>
+<td>按示例判据，4/4</td>
+</tr>
+</tbody>
+</table>
+<p>这是两条写作规则的<strong>纸面推演</strong>。要声称自己的原型做到了这一点，请实际运行，保存逐题原答，标出人工改动之前通过了哪几题。若一见到零点击就转人工，D 题本来可以报告的 0% 也会被拦下。即便四题全对，我们也只知道这四种情形的表现。</p>
+<p><strong>先练习，再让同伴出一道新题。</strong> 试跑 1 问的是“11 月 24—27 日两个账号的点击率各是多少？”两边都有完整记录，校园号应为 120/4,000 = 3.0%，场馆号应为 210/3,000 = 7.0%。随后请同伴另选一个没参与改版的日期区间，事先写好预期并暂时保密。作者运行后，双方再对照原始行判定。</p>
+<p><strong>写清结论适用于哪些题。</strong> “提高了准确率”还缺少比较对象和范围。可以这样报告实测结果。若尚未复测，保留空白，把判据写进计划。</p>
+<blockquote>
+<p>在同一版资料的＿＿道题上，原版答对＿＿道，改版答对＿＿道。第＿＿题从＿＿改为＿＿，依据是＿＿。仍未验证的是＿＿。</p>
+</blockquote>
+<h2 id="lecture-05-sec-5">五、一次有用的质询会改变什么</h2>
+<p>交换一页方案。听众指出原稿中的一句话，给出一个可能推翻它的输入。作者先复述对方担心的结果，再以原件、运行记录或现场重跑回应。教师追问证据是否足够，哪些材料可以展示，哪些决定要留给使用者。</p>
+<blockquote>
+<p><strong>同伴</strong>　“你说同一编号只保留一条。若第二条 W2 写的是 125 次点击，第一条是 120 次，你还保留第一条吗？”</p>
+<p><strong>作者</strong>　“我刚才说得太宽了。原表两行完全相同才可以直接去重。现在运行冲突副本，程序报错 <code style="white-space:normal;overflow-wrap:anywhere">CONFLICT_ID</code>，指出 W2，计算已经停止。”</p>
+<p><strong>同伴</strong>　“那交班的编辑怎么知道该问什么？”</p>
+<p><strong>作者</strong>　“周报草稿先停下来。我会把 W2、两个点击数和观察窗交给运营同事，请他查原始导出批次与更正记录。确认后保存新版本再算。”</p>
+</blockquote>
+<p>这段对话发现了一个新问题。核算程序已经会停，编辑却可能只看到一行报错。<strong>下一版可以只改错误提示。</strong> 让一位没看过台账的同学读提示，检查他能否说出异常编号、两条冲突值和应向谁核对。再跑原版 D1，确认完全相同的 W2 仍只计一次。这样就能同时检查修补是否有效、原来能做的事是否仍能完成。</p>
+<p>把反馈记成一条可以复查的修订记录。下面示范如何区分已经发生的事和计划中的改动。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">记录项</th>
+<th scope="col">示例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>原话与证据</td>
+<td>“同编号只保留一条”遗漏了条件。冲突副本中 W2 分别为 120 和 125 次，工具报错并停止。</td>
+</tr>
+<tr class="even">
+<td>我的判断</td>
+<td>采纳补充冲突说明的建议。保留停止计算的规则。直接选较大的值缺少依据。</td>
+</tr>
+<tr class="odd">
+<td>准备修改</td>
+<td>在提示中补充两条记录的值、回查位置和负责核对的人。</td>
+</tr>
+<tr class="even">
+<td>复测与进度</td>
+<td>冲突副本应暂停并显示核查信息，原表仍应得到校园号 4.0%。提示改版待实现，复测结果待填。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lecture-05-sec-6">六、把质询带回自己的选题</h2>
+<p><strong>做公共文化问答的同学</strong>，请重看<a href="https://xiaoningwang.github.io/files/llmpracticeandapplication/2026-autumn/lecture-03-notes.html">第三讲</a>两道都可能答不全的题。Q6 问地点和入场凭证，前两个检索片段漏掉了 D5 第 3 条。把上限调到 3 后，可以核对“预约确认码和本人有效学生证”。Q5 问直播网址，资料库根本没有直播安排。用同一处改动测两题，看看能否找回凭证要求，同时仍对直播问题保留未知。</p>
+<p><strong>做文献辅助阅读的同学</strong>，可以让同伴把“这项研究的受访者怎样评价展览”改成“全市观众都这样评价吗”。请在论文中定位抽样范围和招募方式，圈出摘要中必须收窄的主语。若手边只有摘要，列出还要补读的方法段落。验收时请同伴检查，回答中每个群体名称能否在原文中找到支持。</p>
+<p><strong>做新闻改写的同学</strong>，可以给同一份原稿写两版提示。让同伴遮住版本名，逐项勾选日期、主办方、数据口径是否保留，再标出原稿没有的判断。哪怕两版都符合字数，也要拿出一句经过核对的改稿，解释保留它的理由。</p>
+<h2 id="lecture-05-sec-7">七、期中汇报如何评价，下一讲带什么</h2>
+<p>项目按一人一组开展。汇报者负责演示和解释，同伴负责提出反例、独立复核，双方交换角色后各自记录。期中项目方案汇报占课程总评的 <strong>20%</strong>。下列四项各占期中作品分数的 <strong>25%</strong>。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:27%"><col style="width:73%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">评价维度</th>
+<th scope="col">汇报结束时，同学能从你的材料中找到什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>问题建模</td>
+<td>一位具体使用者、一项要作的决定、现有困难和可检验的完成标准。</td>
+</tr>
+<tr class="even">
+<td>人机协同</td>
+<td>一次从输入到输出的演示。你能复现关键操作，说明模型、工具和本人各做了什么，何时由人接手。</td>
+</tr>
+<tr class="odd">
+<td>证据与评测</td>
+<td>一条能退回原件的结论、一组固定题和判据。区分实测、人工修订与待测内容，解释异常。</td>
+</tr>
+<tr class="even">
+<td>创新迭代与表达</td>
+<td>一处有依据的取舍、同伴提出的反例和可执行的修订计划。已有两版时，说明哪道题的结果改变了。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>整理个人学习档案。</strong> 将一页方案、原型输出与核验记录、评测设计和修订清单放在一起。写下实际采纳或放弃的一条建议及理由，注明 AI 协助的步骤。展示前隐去个人信息、账号密钥及未获授权的材料，模拟数据单独标记。提交入口和安排以<a href="https://courses.scholarhero.cn/">书卷侠课程平台</a>上的课程通知为准。</p>
+<p><strong>带到第六讲。</strong> 第 15 周的实操二将连接至少两类工具。周报助手可以先从简报检索观察窗口和依据，再把核实过的窗口交给计算工具。请在自己的方案上画出这两步，写清第一步交给第二步的字段。若检索不到窗口，谁来确认？若计算遇到 W2 冲突，后面的写稿环节会不会继续？带上今天留下的测试题和第一版记录，下次用真实运行回答。</p>
