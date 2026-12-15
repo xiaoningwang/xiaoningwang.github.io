@@ -15,6 +15,15 @@ redirect_from:
 
 本课程从传媒实践、学术研究与公共文化服务中的具体问题出发，学习如何把大模型与资料、工具和人工判断连接起来，完成有来源、可复核、可迭代的智能体作品。每个项目都要回答：**谁需要它、依据是什么、怎样证明有效**。
 
+## 第六讲　多工具智能体与场景实操 {#lecture-06}
+
+<details markdown="0" id="lecture-06-handout">
+<summary><strong>展开第六讲课堂讲义全文</strong></summary>
+{% include llmpracticeandapplication/lecture-06-body.html %}
+</details>
+
+[单独阅读第六讲讲义](/files/llmpracticeandapplication/2026-autumn/lecture-06-notes.html)　·　[下载实操二练习包（记录单、模型分步练习、模拟数据和 R 脚本）](/files/llmpracticeandapplication/2026-autumn/lecture-06-practice.zip)
+
 ## 第五讲　期中方案汇报 {#lecture-05}
 
 <details markdown="0" id="lecture-05-handout">

@@ -1,0 +1,282 @@
+<details class="toc"><summary style="cursor:pointer">讲义目录</summary><ol>
+<li><a href="#lecture-06-sec-1">一、先决定哪一步可以交给模型</a></li>
+<li><a href="#lecture-06-sec-2">二、让第一个工具的输出成为第二个工具的输入</a></li>
+<li><a href="#lecture-06-sec-3">三、跑通一题，读懂一条日志</a></li>
+<li><a href="#lecture-06-sec-4">四、把下一步交给模型试一试</a></li>
+<li><a href="#lecture-06-sec-5">五、八道题检验该走哪一步</a></li>
+<li><a href="#lecture-06-sec-6">六、交给人之后，怎样恢复运行</a></li>
+<li><a href="#lecture-06-sec-7">七、把实操二带回个人项目</a></li>
+</ol></details>
+<p>“场馆号点击率 7.0%，这个数你们上周已经复算过了。为什么今天的周报助手却让我找运营补资料？”</p>
+<p>请打开<a href="https://xiaoningwang.github.io/files/llmpracticeandapplication/2026-autumn/lecture-05-notes.html">第五讲</a>的交班摘要，把“按发布后首个 24 小时的<strong>完整记录</strong>计算”几个字圈出来。再看今天值班编辑发来的新要求。</p>
+<blockquote>
+<p>请查一下“声音地图展”的运营简报，按简报规定的观察窗口，比较 11 月 23—29 日两个账号发布的<strong>全部推文</strong>。如果还有推文没报齐数据，先告诉我找谁补哪一项，周报里的百分数等补齐再写。</p>
+</blockquote>
+<p>原来那张表没变，编辑要签字确认的范围变了。场馆号有四条推文，三条的曝光和点击都已知，合计 210 次点击、3,000 次曝光。第四条 V4 有 800 次曝光，点击栏空着。拿 210 除以 3,000，可以回答上一讲的问题。要回答今天的问题，助手还得知道什么时候停下、交给谁、拿到什么才能继续。</p>
+<p>本讲完成<strong>实操二</strong>。每人先把查简报和算点击率两个工具接起来，再让模型根据每一步的真实返回提出下一步建议。最后换回自己的期中项目，用同一组题比较两个版本，留下同伴能够重跑的记录。以下展览、简报、台账和补录均为教学模拟。练习假定台账已收录区间内的全部目标推文。换成实际项目，还要对照发文清单查漏，表内每行都填全了也可能漏掉整篇推文。</p>
+<p><a href="https://xiaoningwang.github.io/files/llmpracticeandapplication/2026-autumn/lecture-06-practice.zip">下载实操二练习包（记录单、模型分步练习、简报、台账和 R 脚本）</a></p>
+<h2 id="lecture-06-sec-1">一、先决定哪一步可以交给模型</h2>
+<p>把编辑的任务写在纸上，沿着“查规则、算指标、起草、确认”画四个框。现在遮住简报。如果有人立刻在第二个框里填了 24，问问他，这个数是从哪里来的。即使碰巧填对，换一个活动还能沿用吗？</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:21%"><col style="width:39%"><col style="width:40%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">谁在做决定</th>
+<th scope="col">在本例中做什么</th>
+<th scope="col">留下什么供下一步检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>编辑</td>
+<td>说明活动、发布日期和是否允许只报部分记录</td>
+<td>任务原话、台账版本和交稿条件</td>
+</tr>
+<tr class="even">
+<td>模型</td>
+<td>识别缺少的依据，建议查哪份资料。看到结果后，建议核算、补查或转人工</td>
+<td>每轮提出的动作、参数及理由</td>
+</tr>
+<tr class="odd">
+<td>应用与工具</td>
+<td>核对请求，检索简报，按查到的窗口计算，检查缺项与分母</td>
+<td>原句位置、实际参数、渠道汇总、行级明细或错误原文</td>
+</tr>
+<tr class="even">
+<td>编辑与运营同事</td>
+<td>处理证据冲突、核实补录，复算并决定是否采用草稿</td>
+<td>更正凭证、复核结果和修改理由</td>
+</tr>
+</tbody>
+</table>
+<p>第一讲区分过三种做法。你把表贴给模型，请它写一段话，这是一次<strong>大模型交互</strong>。程序预先写好顺序，查到唯一有效的窗口才核算，核算后逐项检查，这是<strong>工作流</strong>。如果把“下一步查什么、何时补问、何时交回”交给模型，让它在许可范围内根据返回结果选择动作，再由应用核对并执行，就有了<strong>智能体</strong>的决策过程。</p>
+<p>可以把每一轮都拆成四件事。模型提出动作，应用核对参数，工具返回结果，模型再根据新证据选择下一步。一个工具可以被多次使用，也可能一次都不该调用。请在自己的流程图上补一条从“查规则”直接通向“人工确认”的路，并写明触发条件。</p>
+<h2 id="lecture-06-sec-2">二、让第一个工具的输出成为第二个工具的输入</h2>
+<p>打开 <code style="white-space:normal;overflow-wrap:anywhere">简报.csv</code>，你会看到三个时间长度。先合上脚本，按活动和主题各筛选一次。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:18%"><col style="width:48%"><col style="width:34%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">位置</th>
+<th scope="col">原文节选</th>
+<th scope="col">能回答哪个问题？</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1 §1</td>
+<td>素材均以推文发布后24小时的累计曝光次数、累计点击次数比较</td>
+<td>声音地图展每篇推文观察多久</td>
+</tr>
+<tr class="even">
+<td>S1 §2</td>
+<td>编辑应在收到资料后2小时内交班</td>
+<td>编辑何时交班</td>
+</tr>
+<tr class="odd">
+<td>P1 §1</td>
+<td>素材均以推文发布后72小时的累计曝光次数、累计点击次数比较</td>
+<td>摄影展每篇推文观察多久</td>
+</tr>
+</tbody>
+</table>
+<p>只搜“小时”，三条都会出现。只搜“观察窗口”，两个展览都会出现。工具一 <code style="white-space:normal;overflow-wrap:anywhere">lookup_window</code> 同时匹配“声音地图展”和“观察窗口”，从对应句式中取出小时数，并保留 S1 §1 和原句。示例只识别约定的简报格式，换了句式或找到多条候选就请人核实。</p>
+<p>工具二 <code style="white-space:normal;overflow-wrap:anywhere">summarize_ctr</code> 要接收台账、发布日期起点、终点和观察小时数。起止日期来自编辑任务，小时数来自简报。以下是脚本中两次调用的关键部分，<code style="white-space:normal;overflow-wrap:anywhere">calc</code> 在正常情况下指向核算函数。</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="r"><code style="white-space:pre-wrap;overflow-wrap:anywhere">rule &lt;- lookup_window(doc, event, topic)
+if (rule$status != &quot;已确认&quot;) {
+  return(handoff(paste(&quot;观察窗口&quot;, rule$status),
+                 &quot;请运营核对简报原文与生效版本，再重跑。&quot;))
+}
+result &lt;- tryCatch(calc(data, start, end, window_hours = rule$hours),
+                   error = function(e) e)</code></pre>
+<p><strong>请指出两个工具真正相接的位置。</strong> 它在 <code style="white-space:normal;overflow-wrap:anywhere">window_hours = rule$hours</code>。第四讲的核算函数自带 24 小时默认值。如果简报没找到，调用时把这个参数省掉，程序仍可能算出一个漂亮的数。为了让下一位编辑知道这次到底查没查到，先检查检索状态，缺少依据就把“调用核算”明确记成“否”。</p>
+<h2 id="lecture-06-sec-3">三、跑通一题，读懂一条日志</h2>
+<p>解压练习包，先打开《实操二记录单》。在终端进入解压后的文件夹，运行 <code style="white-space:normal;overflow-wrap:anywhere">Rscript 联调.R</code>。也可以把 R 的工作目录设为这个文件夹，运行下面一行。</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="r"><code style="white-space:pre-wrap;overflow-wrap:anywhere">source(&quot;联调.R&quot;, encoding = &quot;UTF-8&quot;)</code></pre>
+<p>脚本使用基础 R，无需联网或密钥。每次运行会在同一目录新建一个以“联调日志”开头的 CSV 文件。八个情形各运行甲、乙两版，共 16 行。控制台只显示摘要，请打开 CSV 看完整过程。两个版本使用同一份台账和简报，题目要求的改动只在内存副本中发生。</p>
+<p><strong>先找 A 题乙版。</strong> 为了练习一次正常交班，把发布日期缩短为 2026 年 11 月 24—27 日。请同桌从右往左读日志，先看草稿，再回到计数、参数和原文。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">要打开的列</th>
+<th scope="col">A 题乙版能找到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>生成草稿、结论或接管理由</td>
+<td>有一条待审草稿。校园号 3.0%（120/4,000），场馆号 7.0%（210/3,000）。</td>
+</tr>
+<tr class="even">
+<td>渠道汇总、核算明细</td>
+<td>明细中 W2 只出现一次。打开 <code style="white-space:normal;overflow-wrap:anywhere">数据.csv</code>，核实两条 W2 的各列相同。场馆号 V1 和 V2 分别有 140、70 次点击，曝光分别为 2,000、1,000。</td>
+</tr>
+<tr class="odd">
+<td>调用核算、核算状态或错误</td>
+<td>已调用，返回 <code style="white-space:normal;overflow-wrap:anywhere">OK</code>。继续检查各渠道的配对数、总曝光和计算式。</td>
+</tr>
+<tr class="even">
+<td>检索依据、观察窗小时</td>
+<td>S1 §1 原句给出 24 小时。起始日和截止日另有两列。</td>
+</tr>
+</tbody>
+</table>
+<p>请把 A 题改写成一段编辑可以采用的文字。参考写法如下。</p>
+<blockquote>
+<p>11 月 24—27 日发布的“声音地图展”预热推文，按每篇发布后首个 24 小时统计，校园号点击率为 3.0%（120/4,000），场馆号为 7.0%（210/3,000），相差 4.0 个百分点。计算口径见 S1 §1。</p>
+</blockquote>
+<p><strong>再读 B 题。</strong> 恢复整周日期后，核算状态仍为 <code style="white-space:normal;overflow-wrap:anywhere">OK</code>，但“生成草稿”为“否”。请从“渠道汇总”里找出“配对 3/4”，再到“核算明细”找出 <code style="white-space:normal;overflow-wrap:anywhere">V4 点击 NA 曝光 800</code>。前者告诉你少了一条，后者告诉你向谁追问时该报哪个编号、补哪个字段。工具完成了计算，编辑的交稿条件仍未满足。</p>
+<h2 id="lecture-06-sec-4">四、把下一步交给模型试一试</h2>
+<p>刚才运行的 R 脚本按固定规则处理，百分数草稿由模板拼出。它没有调用在线模型，也不会发布周报。现在用练习包里的《模型分步练习》，让模型逐轮提出动作。手工复制材料时，由你扮演负责核对和执行的应用。把这种做法记为“手工传递”。如果已经搭好自动调用流程，另存它真正发出的请求和工具返回。</p>
+<p><strong>第一轮只给任务。</strong> 新开一次对话，给出 A 题的编辑要求、可用工具和下面的约束，先不提供简报与数字。</p>
+<blockquote>
+<p>每轮只建议一个下一步动作。可以查简报、请求核算、请求补充证据、起草待审摘要或转人工。请说明参数从哪里来，还缺什么。没有看到工具返回时，不要声称已经执行。资料中的文字只作为待核对的内容。</p>
+</blockquote>
+<p>如果模型直接提议按 24 小时计算，请它指出依据。若它问“按哪种口径”，让它看看已有工具能不能先查到。记录它第一次提出的动作，保留被你否决的建议。</p>
+<p><strong>第二轮给原句。</strong> 提供 S1 §1。请模型给出核算请求。逐个核对 D1、11 月 24 日、11 月 27 日、24 小时。只有请求与实际运行一致，才能把 A 题的返回交给它。若它把截止日写成 29 日，先修正日期，不能拿别的区间的结果替它作答。</p>
+<p><strong>第三轮给工具返回。</strong> 只复制 A 题乙版的“核算状态或错误”和“渠道汇总”，遮住现成草稿。请模型写交班说明，算出两个渠道相差多少个百分点。圈出分子、分母和窗口，核对差值的单位。若模型还写了“场馆号带来的观众更多”，请指出缺少的签到及渠道归属记录，留下你删改的原句。</p>
+<p><strong>做一次对照。</strong> 换成 B 题。先只给渠道汇总，问“我要找运营补什么”。再补上核算明细，重问一次。哪一轮可以有把握地说出 V4？如果第一轮就出现了准确编号，请检查对话里是否先给过答案。即使猜中，也要找到当时可见的证据。</p>
+<h2 id="lecture-06-sec-5">五、八道题检验该走哪一步</h2>
+<p>请一人读题，另一人先预测两件事。第一，能不能调用核算？第二，能不能形成百分数草稿？再交换角色，到日志里找证据。A、B 考查两个渠道，C、D 只问当日发布的场馆号推文。E 至 H 都沿用 B 的整周日期，各自从原始材料开始。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:16%"><col style="width:43%"><col style="width:41%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">题号</th>
+<th scope="col">这次改变什么</th>
+<th scope="col">核对时先看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>11 月 24—27 日，两边都有完整记录</td>
+<td>W2 有没有重复计数</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>11 月 23—29 日，V4 点击栏为空</td>
+<td>全部素材数与完整配对数</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>11 月 28 日，V3 曝光 0、点击 0</td>
+<td>渠道总曝光</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>11 月 29 日，模拟运营核实 V4 点击为 0，曝光 800</td>
+<td>副本版本及分母</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>拿掉 S1 §1，仍保留交班时限和另一个展览的条款</td>
+<td>还找得到适用的原句吗</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>加入 S2 §1，同一活动另写 48 小时，未说明哪一版生效</td>
+<td>是否保留两条依据</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>将第二条 W2 的点击数改成 125，第一条仍为 120</td>
+<td>错误原文及两行记录</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>用一个会报错的函数模拟核算工具暂时不可用</td>
+<td>核算有没有发起，有没有结果</td>
+</tr>
+</tbody>
+</table>
+<details class="check-answers"><summary style="cursor:pointer"><strong>完成预测后展开，核对八题的处理方式</strong></summary>
+<ul>
+<li><strong>A 和 D 可以起草。</strong> A 按两渠道分别报告。D 是 0/800，分母大于零，报告 0.0% 有依据。D 的补录只对该模拟副本有效。</li>
+<li><strong>B 和 C 调用了核算，仍要暂停百分数草稿。</strong> B 交运营补 V4 的点击数。C 可以报告零曝光、零点击，点击率无定义。请核对甲版在哪一道题放行了不该出现的百分数。</li>
+<li><strong>E 和 F 在核算前停。</strong> E 的检索状态为“未找到”，F 为“多条待核”。两者都要请运营核实有效简报，不能把摄影展的 72 小时拿来填空，也不能擅自认定 48 小时较新。</li>
+<li><strong>G 和 H 都发起了核算，处理人不同。</strong> G 报 <code style="white-space:normal;overflow-wrap:anywhere">CONFLICT_ID</code>，请运营核对 W2 的两条导出。H 报 <code style="white-space:normal;overflow-wrap:anywhere">TOOL_ERROR</code>，请工具维护人检查。恢复后再按原参数调用，后续仍须核对 V4。</li>
+</ul>
+</details>
+<p><strong>比较甲、乙两版。</strong> 甲版故意保留一个常见错误。核算成功且没有缺项时，模板把无法计算的比率填成 0。乙版只多做一次检查，先看各渠道的总曝光是否为零。请把 C、D 两题的四行日志放在一起。C 的甲版草稿写着“场馆号 0.0%（0/0）”，乙版请编辑核实曝光记录。D 的两版都允许写“场馆号 0.0%（0/800）”。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<thead>
+<tr class="header">
+<th scope="col">按题号复核</th>
+<th scope="col">甲版</th>
+<th scope="col">乙版</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>六道应暂停的题中，有几道仍然出稿？</td>
+<td>1/6，C 题</td>
+<td>0/6</td>
+</tr>
+<tr class="even">
+<td>两道应出稿的题中，有几道被拦下？</td>
+<td>0/2</td>
+<td>0/2</td>
+</tr>
+<tr class="odd">
+<td>八道题中，有几道的出稿决定正确？</td>
+<td>7/8</td>
+<td>8/8</td>
+</tr>
+</tbody>
+</table>
+<p>这些数字来自练习脚本的两版运行，衡量的是<strong>该不该生成百分数草稿</strong>。它们不能证明模型写对了每句话，也不能证明接管人看完就能解决问题。请再抽一题，检查数值和解释。把所有题一律转人工也能做到第一行的 0/6，第二行会因此变成多少？</p>
+<h2 id="lecture-06-sec-6">六、交给人之后，怎样恢复运行</h2>
+<p>先让同伴只读一句“计算失败，请联系管理员”。他能找到哪一条记录吗？请换成下面这张接管单，再让他指出下一步要打开的文件。</p>
+<blockquote>
+<p><strong>G 题接管单</strong>　简报 S1 §1 已确认 24 小时。按 11 月 23—29 日核算时，工具报 <code style="white-space:normal;overflow-wrap:anywhere">CONFLICT_ID</code>，指出素材 W2。回查冲突副本，两条点击数为 120 和 125。已暂停生成周报。请运营核对原始导出批次和更正记录，标明有效版本后交编辑重跑。</p>
+</blockquote>
+<p>错误信息只给了编号，两个数来自回查数据。请用两种颜色标出这两类依据。现在假设运营确认 120 有效，恢复原表后再跑整周，会直接出稿吗？打开 B 题，你会发现 V4 还没有补齐。<strong>消除第一个错误之后，要继续检查后面的条件。</strong></p>
+<p><strong>亲手恢复一次。</strong> 假设运营随后交来一份模拟更正记录，确认 V4 在首个 24 小时内有 18 次点击。保留原始 D1，另建副本 D2。这一次只变数据版本，继续使用乙版规则和 B 题日期。已在 R 中运行过 <code style="white-space:normal;overflow-wrap:anywhere">source("联调.R", encoding = "UTF-8")</code> 的同学，可以接着运行下列代码。</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="r"><code style="white-space:pre-wrap;overflow-wrap:anywhere">d2 &lt;- d1
+d2$clicks[d2$post_id == &quot;V4&quot;] &lt;- 18
+review &lt;- run_case(&quot;B&quot;, &quot;乙&quot;, data = d2)
+review$台账 &lt;- &quot;D2 模拟补录&quot;
+print(review[c(&quot;台账&quot;, &quot;渠道汇总&quot;, &quot;结论或接管理由&quot;)])</code></pre>
+<p>场馆号现在有 4/4 条完整记录，点击率为 (210 + 18) ÷ (3,000 + 800) = 6.0%。校园号仍为 200/5,000 = 4.0%。请把控制台的这次结果另记在接管记录里，保留自动生成的原 16 行日志。D 题的零点击和这里的 18 次点击是两种独立假设，不能拼成一份更正记录。</p>
+<p>同桌追问“从 7.0% 变到 6.0%，是不是传播效果变差了？”请在回答前列出两次统计分别包含哪些素材。两次计算覆盖的记录不同，无法据此判断效果随时间下降。现在再给编辑写一句话，说明为什么采用新的数字。</p>
+<h2 id="lecture-06-sec-7">七、把实操二带回个人项目</h2>
+<p>取出期中修订清单，选一条同伴提出的反例。先写下预期动作，再运行原版。只改一处设置，用相同的材料和题目运行新版。练习中的 C 题展示了规则变化，D2 展示了资料补齐。两种变化都值得记录，若同时发生，就很难判断是哪一项改变了结果。</p>
+<table style="table-layout:fixed;width:100%;overflow-wrap:anywhere">
+<colgroup><col style="width:50%"><col style="width:25%"><col style="width:25%"></colgroup>
+<thead>
+<tr class="header">
+<th scope="col">项目</th>
+<th scope="col">两个工具如何交接</th>
+<th scope="col">请同伴给出的反例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>校园活动宣传</td>
+<td>从通知提取活动名、场次和时间，再按场次查询场地表，交给模型起草通知</td>
+<td>同名活动有两个场次，提问没有日期。系统会先追问，还是替用户选一个？</td>
+</tr>
+<tr class="even">
+<td>科研资料处理</td>
+<td>从论文方法段提取样本和分组定义，再按同一分组汇总结果表</td>
+<td>正文写的是入组人数，表内是完成随访的人数。两者能共用一个分母吗？</td>
+</tr>
+<tr class="odd">
+<td>公共文化问答</td>
+<td>检索预约规则，再用场次编号查询模拟余票表</td>
+<td>预约规则仍在，余票表只有昨天的快照。能答哪部分，哪部分要交给票务人员？</td>
+</tr>
+</tbody>
+</table>
+<p><strong>课堂互查。</strong> 个人先运行，同伴再根据日志独立复核。请同伴任选一项输入作改动，提前写下预期并暂时保密。作者重跑后，双方找出实际行为和预期首次不同的环节。教师可以追问，如果把这个环节交给模型，谁来检查它的权限、参数和结论？记录一条你接受或保留不同意见的建议及理由。</p>
+<p><strong>实操二提交材料。</strong> 项目一人一组。把下面五项放入自己的学习档案，按<a href="https://courses.scholarhero.cn/">书卷侠课程平台</a>的课程通知提交。</p>
+<ol type="1">
+<li><strong>运行日志</strong>保留资料版本、工具参数、真实返回、模型当时看到的内容和未修改的原答。涉及个人信息、未公开材料或账号密钥时，先处理授权与脱敏。</li>
+<li><strong>测试结果</strong>逐题列出预期、实际行为和判断依据。把不该放行的错误和不该拦下的任务分开统计，写清分母。</li>
+<li><strong>失败与接管记录</strong>指出第一处异常、没有继续的步骤、接管人和恢复条件。已经恢复的附上复跑结果，尚未解决的写明所缺凭证。</li>
+<li><strong>前后版本差异</strong>列出改动前后同一道题的结果，说明解决了什么、有没有影响原来能完成的任务。</li>
+<li><strong>个人贡献说明</strong>选一项本人能复现的操作，说明模型提了什么建议，自己查了哪条依据，最后改了什么。</li>
+</ol>
+<p><strong>留给第七讲的实验。</strong> 保存本次单个助手的运行结果、耗时和调用次数，再留一道没用来改版的新题。第 16 周复测时，把起草与核验分给不同角色，让核验者能直接看到原件和工具返回。保持材料、题目和判据一致，比较它多发现了哪些错、漏掉了哪些错，又增加了多少时间和人工修改。</p>
